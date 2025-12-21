@@ -1,0 +1,99 @@
+<div class="login-container">
+
+  <!-- Login Card -->
+  <mat-card class="login-card">
+    <mat-card-header class="card-header">
+      <div class="logo-container">
+        <mat-icon class="logo-icon">local_hospital</mat-icon>
+      </div>
+      <mat-card-title class="title">Sistema de Personal de Salud</mat-card-title>
+      <mat-card-subtitle>Inicie sesión para continuar</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+        <!-- Email Field -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput type="email" formControlName="usuario" placeholder="usuario@ejemplo.com" autocomplete="email">
+          <mat-icon matPrefix>email</mat-icon>
+          @if (form.controls['usuario'].hasError('required') && form.controls['usuario'].touched) {
+          <mat-error>El correo es requerido</mat-error>
+          }
+          @if (form.controls['usuario'].hasError('email') && form.controls['usuario'].touched) {
+          <mat-error>Ingrese un correo válido</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Password Field -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="••••••••"
+            autocomplete="current-password">
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.controls['password'].hasError('required') && form.controls['password'].touched) {
+          <mat-error>La contraseña es requerida</mat-error>
+          }
+          @if (form.controls['password'].hasError('minlength') && form.controls['password'].touched) {
+          <mat-error>Mínimo 6 caracteres</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Submit Button -->
+        <button mat-raised-button color="primary" class="submit-btn" type="submit" [disabled]="loading || form.invalid">
+          @if (loading) {
+          <mat-spinner diameter="20" class="spinner"></mat-spinner>
+          <span>Iniciando sesión...</span>
+          } @else {
+          <ng-container>
+            <mat-icon>login</mat-icon>
+            <span>Iniciar Sesión</span>
+          </ng-container>
+          }
+        </button>
+      </form>
+
+      <!-- Role Info Section -->
+      <div class="roles-info">
+        <p class="roles-title">Tipos de Usuario</p>
+        <div class="roles-grid">
+          <div class="role-chip admin" (click)="quickLogin('admin@juanpa.com', 'Admin_1234')">
+            <mat-icon>admin_panel_settings</mat-icon>
+            <span>Admin</span>
+          </div>
+          <div class="role-chip medicos" (click)="quickLogin('medicos@juanpa.com', 'Medicos_1234')">
+            <mat-icon>medical_services</mat-icon>
+            <span>Médicos</span>
+          </div>
+          <div class="role-chip enfermeros" (click)="quickLogin('enfermeros@juanpa.com', 'Enfermeros_1234')">
+            <mat-icon>vaccines</mat-icon>
+            <span>Enfermeros</span>
+          </div>
+          <div class="role-chip imagenes" (click)="quickLogin('imagenes@juanpa.com', 'Imagenes_1234')">
+            <mat-icon>radiology</mat-icon>
+            <span>Imágenes</span>
+          </div>
+          <div class="role-chip laboratorio" (click)="quickLogin('laboratorio@juanpa.com', 'Laboratorio_1234')">
+            <mat-icon>science</mat-icon>
+            <span>Lab</span>
+          </div>
+          <div class="role-chip nutricion" (click)="quickLogin('nutricion@juanpa.com', 'Nutricion_1234')">
+            <mat-icon>restaurant</mat-icon>
+            <span>Nutrición</span>
+          </div>
+          <div class="role-chip terapia" (click)="quickLogin('terapia@juanpa.com', 'Terapia_1234')">
+            <mat-icon>self_improvement</mat-icon>
+            <span>Terapia</span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-card-footer class="card-footer">
+      <p>© 2024 Sistema de Personal de Salud</p>
+    </mat-card-footer>
+  </mat-card>
+</div>

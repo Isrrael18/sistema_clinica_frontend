@@ -1,0 +1,234 @@
+/* ====== Layout ====== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e3f2fd, #f5f5f5);
+  padding: 20px;
+}
+
+/* ====== Card ====== */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+  overflow: hidden;
+  animation: fadeIn 0.5s ease;
+}
+
+/* ====== Header ====== */
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 24px !important;
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: white;
+}
+
+.logo-container {
+  width: 72px;
+  height: 72px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.logo-icon {
+  font-size: 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  color: #1976d2;
+}
+
+.title {
+  color: white !important;
+  font-size: 1.4rem !important;
+  font-weight: 600 !important;
+  text-align: center;
+  margin-bottom: 6px !important;
+}
+
+mat-card-subtitle {
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ====== Form ====== */
+.login-form {
+  padding: 28px 24px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+/* Inputs */
+mat-form-field {
+  --mdc-filled-text-field-focus-active-indicator-color: #1976d2;
+}
+
+mat-form-field.mat-focused .mat-mdc-form-field-outline {
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.15);
+}
+
+/* ====== Button ====== */
+.submit-btn {
+  width: 100%;
+  height: 52px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px !important;
+  margin-top: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(25, 118, 210, 0.35);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.25);
+}
+
+.spinner {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+/* ====== Roles ====== */
+.roles-info {
+  padding: 20px 24px 24px;
+  background: #fafafa;
+  border-top: 1px solid #e0e0e0;
+}
+
+.roles-title {
+  color: #757575;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.roles-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Role Chip */
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: white;
+  border: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+.role-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.role-chip mat-icon {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* Role Colors */
+.role-chip.admin {
+  border-color: #f44336;
+  color: #f44336;
+}
+
+.role-chip.medicos {
+  border-color: #2196f3;
+  color: #2196f3;
+}
+
+.role-chip.enfermeros {
+  border-color: #4caf50;
+  color: #4caf50;
+}
+
+.role-chip.imagenes {
+  border-color: #9c27b0;
+  color: #9c27b0;
+}
+
+.role-chip.laboratorio {
+  border-color: #ff9800;
+  color: #ff9800;
+}
+
+.role-chip.nutricion {
+  border-color: #00bcd4;
+  color: #00bcd4;
+}
+
+.role-chip.terapia {
+  border-color: #e91e63;
+  color: #e91e63;
+}
+
+/* ====== Footer ====== */
+.card-footer {
+  padding: 16px 24px !important;
+  text-align: center;
+  background: #fafafa;
+  border-top: 1px solid #e0e0e0;
+}
+
+.card-footer p {
+  color: #9e9e9e;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+/* ====== Animations ====== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 480px) {
+  .login-card {
+    max-width: 100%;
+    border-radius: 12px !important;
+  }
+
+  .title {
+    font-size: 1.2rem !important;
+  }
+
+  .role-chip {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+  }
+}

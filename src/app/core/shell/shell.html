@@ -1,0 +1,102 @@
+<mat-sidenav-container class="shell-layout">
+
+  <!-- Premium Sidebar -->
+  <mat-sidenav #snav [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()" class="sidebar">
+
+    <!-- Brand Section -->
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <mat-icon>favorite</mat-icon>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">J.P. Work shifts</span>
+        <span class="brand-tagline">shift System</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-section-title">Menú Principal</span>
+        <a *ngFor="let it of menu()" [routerLink]="it.path" routerLinkActive="active" class="nav-item"
+          (click)="onNavClick(snav)">
+          <div class="nav-item-icon">
+            <mat-icon>{{ it.icon }}</mat-icon>
+          </div>
+          <span class="nav-item-label">{{ it.label }}</span>
+          <mat-icon class="nav-item-arrow">chevron_right</mat-icon>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">
+          <span>{{ (user()?.nombre || 'U').charAt(0).toUpperCase() }}</span>
+        </div>
+        <div class="user-details">
+          <span class="user-name">{{ user()?.nombre || 'Usuario' }}</span>
+          <span class="user-role-badge">{{ role() || 'Cargando...' }}</span>
+        </div>
+      </div>
+      <button class="logout-button" (click)="logout(snav)">
+        <mat-icon>logout</mat-icon>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </mat-sidenav>
+
+  <!-- Main Content Area -->
+  <mat-sidenav-content class="main-content">
+
+    <!-- Premium Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button mat-icon-button class="menu-toggle" (click)="snav.toggle()" *ngIf="isMobile()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <div class="breadcrumb" *ngIf="!isMobile()">
+          <mat-icon class="breadcrumb-icon">home</mat-icon>
+          <span class="breadcrumb-text">Sistema de Gestión de Personal Clínico</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+
+        <button mat-icon-button class="topbar-action" matTooltip="Ayuda" routerLink="/ayuda">
+          <mat-icon>help_outline</mat-icon>
+        </button>
+
+        <!-- User Menu -->
+        <div class="topbar-user" [matMenuTriggerFor]="userMenu">
+          <div class="topbar-avatar">
+            {{ (user()?.nombre || 'U').charAt(0).toUpperCase() }}
+          </div>
+          <div class="topbar-user-info">
+            <span class="topbar-user-name">{{ user()?.nombre || 'Usuario' }}</span>
+            <span class="topbar-user-role">{{ role() || '...' }}</span>
+          </div>
+          <mat-icon class="topbar-dropdown-icon">keyboard_arrow_down</mat-icon>
+        </div>
+
+        <mat-menu #userMenu="matMenu" class="user-dropdown">
+          <a mat-menu-item routerLink="/perfil">
+            <mat-icon>person_outline</mat-icon>
+            <span>Mi Perfil</span>
+          </a>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="logout(snav)">
+            <mat-icon>logout</mat-icon>
+            <span>Cerrar Sesión</span>
+          </button>
+        </mat-menu>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,677 @@
+/* =========================================================
+   CONTENEDOR PRINCIPAL (FULL HEIGHT)
+========================================================= */
+.asistencia-container {
+    min-height: 100vh;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+    padding: 24px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+.page-header {
+    margin-bottom: 20px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header-left {
+    margin-right: auto;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #0f172a;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.page-title mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: #2563eb;
+}
+
+.page-subtitle {
+    color: #475569;
+    margin: 4px 0 0 44px;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   MONTH NAVIGATOR
+========================================================= */
+.month-navigator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #e5e7eb;
+    padding: 8px 16px;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+
+.nav-btn {
+    color: #1e293b !important;
+    transition: transform 0.2s;
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+    background: rgba(37, 99, 235, 0.1);
+}
+
+.month-display {
+    display: flex;
+    gap: 8px;
+}
+
+.month-select,
+.year-select {
+    background: white;
+    border: 1px solid #cbd5f5;
+    color: #1e293b;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.month-select:focus,
+.year-select:focus {
+    border-color: #2563eb;
+}
+
+.month-select option,
+.year-select option {
+    background: white;
+    color: #1e293b;
+}
+
+/* =========================================================
+   LOADING / EMPTY
+========================================================= */
+.loading-container,
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+.loading-container p,
+.empty-state p {
+    margin-top: 12px;
+}
+
+/* =========================================================
+   GRID CONTAINER (EXPANDE)
+========================================================= */
+.grid-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.grid-wrapper {
+    flex: 1;
+    overflow: auto;
+}
+
+/* =========================================================
+   ATTENDANCE GRID
+========================================================= */
+.attendance-grid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.8rem;
+}
+
+/* Header row */
+.header-row th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 600;
+    padding: 8px 4px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid #c7d2fe;
+}
+
+/* =========================================================
+   STICKY COLUMNS
+========================================================= */
+.sticky-col {
+    position: sticky;
+    background: white;
+    z-index: 5;
+}
+
+.col-persona {
+    left: 0;
+    min-width: 180px;
+    max-width: 180px;
+}
+
+.col-colegiatura {
+    left: 180px;
+    min-width: 100px;
+}
+
+.col-tipo {
+    left: 280px;
+    min-width: 90px;
+}
+
+.header-row .sticky-col {
+    z-index: 15;
+}
+
+/* =========================================================
+   DAY HEADERS
+========================================================= */
+.day-header {
+    min-width: 65px;
+    text-align: center;
+    padding: 6px 2px !important;
+}
+
+.day-header.weekend {
+    background: #fee2e2 !important;
+}
+
+.day-header.today {
+    background: #dcfce7 !important;
+}
+
+.day-number {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.day-name {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   DATA ROWS
+========================================================= */
+.data-row td {
+    padding: 4px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.data-row:hover td {
+    background: #f8fafc;
+}
+
+.data-row:hover .sticky-col {
+    background: #f1f5f9;
+}
+
+/* =========================================================
+   PERSONA INFO
+========================================================= */
+.persona-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 8px;
+}
+
+.persona-name {
+    font-weight: 500;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.persona-especialidad {
+    font-size: 0.65rem;
+    color: #64748b;
+}
+
+/* =========================================================
+   COLEGIATURA BADGE
+========================================================= */
+.colegiatura-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 8px;
+    background: #eff6ff;
+    border-radius: 6px;
+    border: 1px solid #bfdbfe;
+}
+
+.colegiatura-badge.cmp {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.tipo-col {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #2563eb;
+}
+
+.cmp .tipo-col {
+    color: #059669;
+}
+
+.num-col {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   TIPO BADGE
+========================================================= */
+.tipo-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #f3e8ff;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: #6d28d9;
+}
+
+/* =========================================================
+   DAY CELLS
+========================================================= */
+.day-cell {
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    min-height: 50px;
+    background: white;
+}
+
+.day-cell:hover {
+    background: #e0e7ff !important;
+}
+
+.day-cell.weekend {
+    background: #fef2f2;
+}
+
+.day-cell.today {
+    background: #ecfdf5;
+}
+
+.day-cell.has-data {
+    background: #dcfce7;
+}
+
+.day-cell.editing {
+    background: #c7d2fe !important;
+}
+
+/* =========================================================
+   CELL CONTENT
+========================================================= */
+.cell-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+}
+
+.time-in,
+.time-out {
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.time-in {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.time-out {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.cell-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 40px;
+}
+
+.cell-empty mat-icon {
+    font-size: 18px;
+    color: #cbd5f5;
+}
+
+.day-cell:hover .cell-empty mat-icon {
+    color: #2563eb;
+}
+
+/* =========================================================
+   EDIT POPUP
+========================================================= */
+.edit-popup {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 280px;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(16px);
+}
+
+.edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.close-btn {
+    color: #64748b !important;
+}
+
+/* =========================================================
+   VOICE BUTTON
+========================================================= */
+.voice-btn {
+    width: 100%;
+    margin-bottom: 12px;
+    background: #f3e8ff !important;
+    color: #6d28d9 !important;
+    border-radius: 8px !important;
+    padding: 10px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.voice-btn.active {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.voice-hint {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+/* =========================================================
+   TIME INPUTS
+=========================================================*/
+/* Time Inputs "Coolbox" Style */
+.time-inputs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.time-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-group label {
+    font-size: 0.7rem;
+    color: #64748b;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.time-group input[type="time"] {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #cbd5f5;
+    border-radius: 12px;
+    color: #334155;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.time-group input:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+}
+
+.time-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+    font-weight: 500;
+}
+
+/* Hide clock icon in some browsers to look cleaner if desired, 
+   but usually helpful for picker. Keeping it standard but styled. */
+.time-group input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+
+.time-group input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+.cool-select,
+.cool-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid #cbd5f5;
+    border-radius: 12px;
+    color: #334155;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+.cool-select:hover,
+.cool-input:hover {
+    border-color: #93c5fd;
+    background-color: #f8fafc;
+}
+
+.cool-select:focus,
+.cool-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+    font-weight: 500;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%232563eb'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* Time Viewport (Virtual Scroll) */
+.time-viewport {
+    width: 100%;
+    /* Height is set inline, but we can enforce min/max */
+    min-width: 200px;
+    /* Ensure enough width for options */
+}
+
+/* Ensure mat-option inside virtual scroll looks right */
+.time-viewport mat-option {
+    padding-left: 16px !important;
+}
+
+/* =========================================================
+   QUICK TIMES
+========================================================= */
+.quick-times {
+    display: flex;
+    gap: 4px;
+}
+
+.quick-btn {
+    flex: 1;
+    padding: 4px;
+    font-size: 0.65rem;
+    background: #f1f5f9;
+    border: 1px solid #cbd5f5;
+    border-radius: 4px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.quick-btn:hover {
+    background: #e0e7ff;
+    color: #1e3a8a;
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+.edit-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.edit-actions button {
+    border-radius: 8px !important;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+.grid-wrapper::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.grid-wrapper::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.grid-wrapper::-webkit-scrollbar-thumb {
+    background: #c7d2fe;
+    border-radius: 4px;
+}
+
+.grid-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #a5b4fc;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-subtitle {
+        margin-left: 0;
+    }
+
+    .col-persona {
+        min-width: 120px;
+        max-width: 120px;
+    }
+
+    .col-colegiatura {
+        left: 120px;
+        min-width: 80px;
+    }
+
+    .col-tipo {
+        left: 200px;
+        min-width: 70px;
+    }
+
+    .day-header {
+        min-width: 55px;
+    }
+
+    .edit-popup {
+        left: 0;
+        transform: none;
+        min-width: 250px;
+    }
+}

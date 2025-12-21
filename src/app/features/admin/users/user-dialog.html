@@ -1,0 +1,54 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar Usuario' : 'Nuevo Usuario' }}</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="form" (ngSubmit)="save()">
+
+        <div style="display: flex; gap: 20px;">
+            <mat-form-field appearance="outline">
+                <mat-label>Nombres</mat-label>
+                <input matInput formControlName="nombres" placeholder="Ej. Juan">
+                <mat-error *ngIf="form.get('nombres')?.hasError('required')">Requerido</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Apellidos</mat-label>
+                <input matInput formControlName="apellidos" placeholder="Ej. Pérez">
+                <mat-error *ngIf="form.get('apellidos')?.hasError('required')">Requerido</mat-error>
+            </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" placeholder="usuario@sistema.com">
+            <mat-error *ngIf="form.get('email')?.hasError('required')">Requerido</mat-error>
+            <mat-error *ngIf="form.get('email')?.hasError('email')">Email inválido</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>{{ isEdit ? 'Contraseña (Opcional)' : 'Contraseña' }}</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+            <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+                <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            <mat-error *ngIf="form.get('password')?.hasError('required')">Requerido</mat-error>
+            <mat-error *ngIf="form.get('password')?.hasError('minlength')">Mínimo 6 caracteres</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Rol</mat-label>
+            <mat-select formControlName="rolNombre">
+                @for (rol of roles(); track rol.id) {
+                <mat-option [value]="rol.nombre">{{ rol.nombre }}</mat-option>
+                }
+            </mat-select>
+            <mat-error *ngIf="form.get('rolNombre')?.hasError('required')">Requerido</mat-error>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="close()">Cancelar</button>
+    <button mat-flat-button color="primary" (click)="save()" [disabled]="form.invalid">
+        {{ isEdit ? 'Actualizar' : 'Crear' }}
+    </button>
+</mat-dialog-actions>

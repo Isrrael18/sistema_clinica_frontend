@@ -1,0 +1,108 @@
+<div class="profesionales-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-info">
+            <h1>{{ pageTitle() }}</h1>
+            <p>Gestiona el personal de {{ tipoNombre() }}</p>
+        </div>
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+            <mat-icon>add</mat-icon>
+            Nuevo Profesional
+        </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-icon primary">
+                <mat-icon>people</mat-icon>
+            </div>
+            <div>
+                <div class="stat-value">{{ profesionales().length }}</div>
+                <div class="stat-label">Total Registrados</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon accent">
+                <mat-icon>badge</mat-icon>
+            </div>
+            <div>
+                <div class="stat-value">{{ tipoNombre() }}</div>
+                <div class="stat-label">Tipo de Personal</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Buscar por nombre o documento</mat-label>
+            <input matInput [(ngModel)]="searchTerm" (ngModelChange)="onSearch($event)"
+                placeholder="Ej: Juan Pérez o 12345678">
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+        <div class="table-header">
+            <span class="table-title">Lista de {{ tipoNombre() }}</span>
+            <button mat-icon-button (click)="loadProfesionales()" matTooltip="Refrescar">
+                <mat-icon>refresh</mat-icon>
+            </button>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-container" *ngIf="loading()">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+
+        <!-- Table Content -->
+        <table class="profesionales-table" *ngIf="!loading() && profesionales().length > 0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Documento</th>
+                    <th>Colegiatura</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of profesionales()">
+                    <td>
+                        <div class="nombre-cell">
+                            <div class="avatar">{{ getInitials(p) }}</div>
+                            <div class="nombre-info">
+                                <span class="nombre-full">{{ p.nombres }} {{ p.apellidos }}</span>
+                                <span class="profesion">{{ p.profesion || 'Sin profesión' }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge">{{ p.tipoDocumento }}: {{ p.numDocumento }}</span>
+                    </td>
+                    <td>{{ p.tipoColegiatura }} {{ p.numeroColegiatura }}</td>
+                    <td>{{ p.email || '-' }}</td>
+                    <td>
+                        <div class="actions-cell">
+                            <button mat-icon-button color="primary" (click)="openEditDialog(p)" matTooltip="Editar">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" (click)="confirmDelete(p)" matTooltip="Eliminar">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="!loading() && profesionales().length === 0">
+            <mat-icon>person_off</mat-icon>
+            <h3>No hay profesionales registrados</h3>
+            <p>Agrega un nuevo profesional usando el botón superior</p>
+        </div>
+    </div>
+</div>

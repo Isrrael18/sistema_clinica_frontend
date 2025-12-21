@@ -1,0 +1,208 @@
+<div class="asistencia-container">
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="page-title">
+                    <mat-icon>event_available</mat-icon>
+                    Registro de Horarios - {{ tipoNombre() }}
+                </h1>
+                <p class="page-subtitle">Gestión de horarios de entrada y salida del personal</p>
+            </div>
+
+            <!-- Month Navigator -->
+            <div class="header-actions">
+                <button mat-flat-button color="primary" (click)="createNewProfesional()">
+                    <mat-icon>person_add</mat-icon> Nuevo Personal
+                </button>
+                <button mat-flat-button color="accent" (click)="generarReporte()">
+                    <mat-icon>description</mat-icon> Generar Reporte
+                </button>
+            </div>
+
+            <div class="month-navigator">
+                <button mat-icon-button class="nav-btn" (click)="prevMonth()" matTooltip="Mes anterior">
+                    <mat-icon>chevron_left</mat-icon>
+                </button>
+
+                <div class="month-display">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="header-select month-field">
+                        <mat-select [ngModel]="selectedMonth()" (selectionChange)="onMonthChange($event.value)"
+                            panelClass="full-height-panel">
+                            <mat-option *ngFor="let m of months" [value]="m.value">{{ m.label }}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="header-select year-field">
+                        <mat-select [ngModel]="selectedYear()" (selectionChange)="onYearChange($event.value)"
+                            panelClass="full-height-panel">
+                            <mat-option *ngFor="let y of years()" [value]="y">{{ y }}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <button mat-icon-button class="nav-btn" (click)="nextMonth()" matTooltip="Mes siguiente">
+                    <mat-icon>chevron_right</mat-icon>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Loading State -->
+    @if (loading()) {
+    <div class="loading-container">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Cargando horarios...</p>
+    </div>
+    }
+
+    <!-- Grid View -->
+    @if (!loading() && gridData()) {
+    <div class="grid-container">
+        <div class="grid-wrapper">
+            <table class="attendance-grid">
+                <thead>
+                    <tr class="header-row">
+                        <!-- Fixed columns -->
+                        <th class="sticky-col col-persona">Personal</th>
+                        <th class="sticky-col col-colegiatura">Colegiatura</th>
+                        <th class="sticky-col col-tipo">Tipo</th>
+                        <!-- Day columns -->
+                        @for (day of daysArray(); track day) {
+                        <th class="day-header" [class.weekend]="isWeekend(day)" [class.today]="isToday(day)">
+                            <div class="day-number">{{ day }}</div>
+                            <div class="day-name">{{ getDayName(day) }}</div>
+                        </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (persona of gridData()!.personal; track persona.personaId) {
+                    <tr class="data-row">
+                        <!-- Fixed columns -->
+                        <td class="sticky-col col-persona">
+                            <div class="persona-info">
+                                <span class="persona-name">{{ persona.nombreCompleto }}</span>
+                                @if (persona.especialidad) {
+                                <span class="persona-especialidad">{{ persona.especialidad }}</span>
+                                }
+                            </div>
+                        </td>
+                        <td class="sticky-col col-colegiatura">
+                            <div class="colegiatura-badge" [class.cmp]="persona.tipoColegiatura === 'CMP'">
+                                <span class="tipo-col">{{ persona.tipoColegiatura }}</span>
+                                <span class="num-col">{{ persona.numeroColegiatura }}</span>
+                            </div>
+                        </td>
+                        <td class="sticky-col col-tipo">
+                            <span class="tipo-badge">{{ persona.tipoPersonal }}</span>
+                        </td>
+                        <!-- Day cells -->
+                        @for (day of daysArray(); track day) {
+                        <td class="day-cell" [class.weekend]="isWeekend(day)" [class.today]="isToday(day)"
+                            [class.has-data]="getCellData(persona, day)"
+                            [class.editing]="isEditing(persona.personaId, day)"
+                            (click)="startEdit(persona.personaId, day, getCellData(persona, day))">
+
+                            @if (isEditing(persona.personaId, day)) {
+                            <!-- Edit Mode -->
+                            <div class="edit-popup" (click)="$event.stopPropagation()">
+                                <div class="edit-header">
+                                    <span>{{ getDayName(day) }} {{ day }}</span>
+                                    <button mat-icon-button class="close-btn" (click)="cancelEdit()">
+                                        <mat-icon>close</mat-icon>
+                                    </button>
+                                </div>
+
+                                <!-- Voice Input -->
+                                <button mat-button class="voice-btn" [class.active]="voiceActive()"
+                                    (click)="voiceActive() ? stopVoice() : startVoice()">
+                                    <mat-icon>{{ voiceActive() ? 'mic' : 'mic_none' }}</mat-icon>
+                                    {{ voiceActive() ? 'Escuchando...' : 'Dictar horario' }}
+                                </button>
+
+                                @if (voiceActive()) {
+                                <div class="voice-hint">{{ voiceText() }}</div>
+                                }
+
+                                <!-- Time Inputs -->
+                                <div class="time-inputs">
+                                    <div class="time-group">
+                                        <label>Ingreso</label>
+                                        <input type="text" class="cool-input" [ngModel]="editingValue().ingreso"
+                                            (ngModelChange)="setQuickTime('ingreso', $event)"
+                                            (focus)="onTimeFocus('ingreso')" (input)="onTimeInput('ingreso')"
+                                            [matAutocomplete]="autoIngreso" placeholder="--:--">
+                                        <mat-autocomplete #autoIngreso="matAutocomplete" panelClass="time-panel">
+                                            @for (t of filteredIngresoOptions(); track t) {
+                                            <mat-option [value]="t">{{ t }}</mat-option>
+                                            }
+                                        </mat-autocomplete>
+                                    </div>
+
+                                    <div class="time-group">
+                                        <label>Salida</label>
+                                        <input type="text" class="cool-input" [ngModel]="editingValue().salida"
+                                            (ngModelChange)="setQuickTime('salida', $event)"
+                                            (focus)="onTimeFocus('salida')" (input)="onTimeInput('salida')"
+                                            [matAutocomplete]="autoSalida" [disabled]="!editingValue().ingreso"
+                                            placeholder="--:--">
+                                        <mat-autocomplete #autoSalida="matAutocomplete" panelClass="time-panel">
+                                            @for (t of filteredSalidaOptions(); track t) {
+                                            <mat-option [value]="t">{{ t }}</mat-option>
+                                            }
+                                        </mat-autocomplete>
+                                    </div>
+                                </div>
+
+                                <div class="edit-actions" style="display: flex; gap: 8px; align-items: center;">
+                                    @if (editingValue().id) {
+                                    <button mat-icon-button color="warn" (click)="deleteEdit()"
+                                        matTooltip="Eliminar turno">
+                                        <mat-icon>delete_outline</mat-icon>
+                                    </button>
+                                    <span style="flex: 1;"></span>
+                                    }
+                                    <button mat-button (click)="cancelEdit()">Cancelar</button>
+                                    <button mat-raised-button color="primary" (click)="saveEdit()">
+                                        <mat-icon>save</mat-icon>
+                                        Guardar
+                                    </button>
+                                </div>
+                            </div>
+                            } @else {
+                            <!-- Display Mode -->
+                            @if (getCellData(persona, day); as cellData) {
+                            <div class="cell-content">
+                                @if (cellData.horaIngreso) {
+                                <span class="time-in">{{ cellData.horaIngreso }}</span>
+                                }
+                                @if (cellData.horaSalida) {
+                                <span class="time-out">{{ cellData.horaSalida }}</span>
+                                }
+                            </div>
+                            } @else {
+                            <div class="cell-empty">
+                                <mat-icon>add</mat-icon>
+                            </div>
+                            }
+                            }
+                        </td>
+                        }
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    }
+
+    <!-- Empty State -->
+    @if (!loading() && gridData() && gridData()!.personal.length === 0) {
+    <div class="empty-state">
+        <mat-icon>groups_off</mat-icon>
+        <h3>No hay personal registrado</h3>
+        <p>Agregue personal de salud para comenzar a registrar horarios</p>
+    </div>
+    }
+</div>
